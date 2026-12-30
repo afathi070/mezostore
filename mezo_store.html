@@ -1,0 +1,1202 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MEZO Store</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Cairo (for Arabic support) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'Cairo', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            black: '#000000',
+                            dark: '#1A1A1A',
+                            gray: '#F5F5F5',
+                            light: '#F7F7F7',
+                            border: '#E5E5E5',
+                            accent: '#FF4D00',
+                            danger: '#E31E24',
+                            green: '#00A651',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom scrollbar hiding for horizontal rows */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        /* Subtle dashed placeholder pattern */
+        .placeholder-box {
+            background-color: #F5F5F5;
+            border: 1.5px dashed #D4D4D4;
+            transition: all 0.2s ease;
+        }
+        .placeholder-box:hover {
+            border-color: #A3A3A3;
+            background-color: #EFEFEF;
+        }
+    </style>
+</head>
+<body class="bg-white text-black font-sans antialiased selection:bg-black selection:text-white">
+
+    <!-- 1. Top Announcement Bar -->
+    <div class="bg-black text-white text-xs py-2 px-4">
+        <div class="max-w-7xl mx-auto flex items-center justify-between">
+            <div class="flex items-center gap-2 truncate">
+                <span class="inline-block w-2 h-2 rounded-full bg-brand-accent animate-pulse"></span>
+                <span class="font-medium tracking-wide">PROMO ANNOUNCEMENT PLACEHOLDER — Free Delivery / Installments Offer Text</span>
+            </div>
+            <div class="flex items-center gap-4 shrink-0">
+                <a href="#" class="hidden sm:inline hover:text-gray-300 transition">Store Locator</a>
+                <a href="#" class="hidden sm:inline hover:text-gray-300 transition">Need Help?</a>
+                <button id="langToggle" class="flex items-center gap-1 font-semibold bg-white/15 hover:bg-white/25 px-2.5 py-0.5 rounded-full transition">
+                    <i data-lucide="globe" class="w-3 h-3"></i>
+                    <span id="langText">العربية</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. Main Sticky Header -->
+    <header class="sticky top-0 z-40 bg-white border-b border-gray-200 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 sm:h-20 gap-4">
+                
+                <!-- Mobile Menu Button & Logo -->
+                <div class="flex items-center gap-3">
+                    <button id="mobileMenuBtn" class="lg:hidden p-2 -ml-2 rounded-lg hover:bg-gray-100 transition" aria-label="Open menu">
+                        <i data-lucide="menu" class="w-6 h-6"></i>
+                    </button>
+                    <a href="#" class="flex items-center group py-1" aria-label="MEZO Store Home">
+                        <!-- Custom Inline SVG Logo: MEZO STORE -->
+                        <svg viewBox="0 0 360 138" class="h-11 sm:h-12 w-auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="MEZO Store Logo">
+                            <defs>
+                                <filter id="logoShadowHeader" x="-10%" y="-10%" width="125%" height="130%">
+                                    <feDropShadow dx="4" dy="7" stdDeviation="0" flood-color="#1b143b"/>
+                                </filter>
+                                <filter id="storeShadowHeader" x="-10%" y="-10%" width="120%" height="125%">
+                                    <feDropShadow dx="2" dy="4" stdDeviation="0" flood-color="#1b143b"/>
+                                </filter>
+                            </defs>
+                            <!-- Main Chunky 3D Text: MEZ -->
+                            <g filter="url(#logoShadowHeader)">
+                                <text x="14" y="88" font-family="'Inter', 'Arial Black', sans-serif" font-weight="900" font-size="78" letter-spacing="-3" fill="#FFFDF9" stroke="#1b143b" stroke-width="10" stroke-linejoin="round" paint-order="stroke fill">MEZ</text>
+                            </g>
+                            <!-- Peach bottom shading overlay for MEZ -->
+                            <text x="14" y="88" font-family="'Inter', 'Arial Black', sans-serif" font-weight="900" font-size="78" letter-spacing="-3" fill="none" stroke="#FCD5BE" stroke-width="2" transform="translate(0, -1)" opacity="0.55">MEZ</text>
+                            <!-- Bitten Apple Icon forming 'O' -->
+                            <g transform="translate(226, 6)">
+                                <!-- Apple 3D Shadow -->
+                                <path d="M52 26 C40 16, 20 18, 12 36 C4 54, 10 82, 26 94 C34 100, 42 97, 50 93 C58 97, 66 100, 74 94 C86 85, 92 68, 92 68 C78 64, 72 48, 84 36 C74 20, 62 18, 52 26 Z" fill="#1b143b" transform="translate(5, 7)"/>
+                                <!-- Apple Body -->
+                                <path d="M52 26 C40 16, 20 18, 12 36 C4 54, 10 82, 26 94 C34 100, 42 97, 50 93 C58 97, 66 100, 74 94 C86 85, 92 68, 92 68 C78 64, 72 48, 84 36 C74 20, 62 18, 52 26 Z" fill="#FFFDF9" stroke="#1b143b" stroke-width="7" stroke-linejoin="round"/>
+                                <!-- Subtle Peach Bottom-Right Shading -->
+                                <path d="M22 86 C32 94, 42 93, 50 88 C58 93, 68 94, 76 86 C82 80, 86 72, 87 69 C78 72, 70 76, 60 80 C44 86, 30 86, 22 86 Z" fill="#FCD5BE" opacity="0.85"/>
+                                <!-- Apple Gloss Highlight -->
+                                <path d="M23 42 C25 34, 31 29, 38 28" fill="none" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round"/>
+                                <!-- Stem -->
+                                <path d="M50 24 C48 14, 43 8, 38 5" fill="none" stroke="#1b143b" stroke-width="6.5" stroke-linecap="round"/>
+                                <!-- Bright Orange-Red Leaf -->
+                                <path d="M52 22 C54 8, 68 2, 79 6 C77 18, 65 25, 52 22 Z" fill="#f15a24" stroke="#1b143b" stroke-width="5" stroke-linejoin="round"/>
+                            </g>
+                            <!-- Outlined Bold Text: STORE -->
+                            <g filter="url(#storeShadowHeader)">
+                                <text x="180" y="128" text-anchor="middle" font-family="'Inter', 'Arial Black', sans-serif" font-weight="900" font-size="33" letter-spacing="1.5" fill="#FFFDF9" stroke="#1b143b" stroke-width="8" stroke-linejoin="round" paint-order="stroke fill">STORE</text>
+                            </g>
+                        </svg>
+                    </a>
+                </div>
+
+                <!-- Centered Search Bar -->
+                <div class="hidden md:flex flex-1 max-w-2xl mx-4">
+                    <form id="searchForm" class="relative w-full flex items-center">
+                        <input type="text" id="searchInput" placeholder="Search for products, brands, or categories..." 
+                            class="w-full bg-brand-gray text-sm text-black placeholder-gray-500 rounded-full py-3 pl-5 pr-14 border border-transparent focus:border-black focus:bg-white focus:outline-none transition">
+                        <button type="submit" class="absolute right-1.5 bg-black hover:bg-gray-800 text-white p-2 rounded-full transition" aria-label="Search">
+                            <i data-lucide="search" class="w-4 h-4"></i>
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Right Utility Icons -->
+                <div class="flex items-center gap-1 sm:gap-3">
+                    <button class="hidden sm:flex flex-col items-center justify-center p-2 rounded-xl hover:bg-brand-gray transition group">
+                        <i data-lucide="user" class="w-5 h-5 group-hover:scale-105 transition"></i>
+                        <span class="text-[11px] font-medium mt-0.5">Account</span>
+                    </button>
+                    <button id="wishlistNavBtn" class="relative flex flex-col items-center justify-center p-2 rounded-xl hover:bg-brand-gray transition group">
+                        <i data-lucide="heart" class="w-5 h-5 group-hover:scale-105 transition"></i>
+                        <span class="hidden sm:block text-[11px] font-medium mt-0.5">Wishlist</span>
+                        <span id="wishlistBadge" class="absolute top-1 right-1 sm:right-2 bg-brand-danger text-white text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center hidden">0</span>
+                    </button>
+                    <button id="cartBtn" class="relative flex items-center gap-2 bg-brand-gray hover:bg-black hover:text-white px-3 sm:px-4 py-2 sm:py-2.5 rounded-full transition group">
+                        <i data-lucide="shopping-cart" class="w-5 h-5"></i>
+                        <span class="hidden sm:inline text-sm font-semibold">Cart</span>
+                        <span id="cartBadge" class="bg-black group-hover:bg-white group-hover:text-black text-white text-[11px] font-bold min-w-[20px] h-5 px-1.5 rounded-full flex items-center justify-center transition">0</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Mobile Search Bar -->
+            <div class="md:hidden pb-3">
+                <form class="relative w-full flex items-center">
+                    <input type="text" placeholder="Search products..." 
+                        class="w-full bg-brand-gray text-sm text-black placeholder-gray-500 rounded-full py-2.5 pl-4 pr-12 focus:outline-none focus:ring-1 focus:ring-black">
+                    <button type="submit" class="absolute right-1 bg-black text-white p-1.5 rounded-full">
+                        <i data-lucide="search" class="w-4 h-4"></i>
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Horizontal Category Navigation Bar -->
+        <nav class="hidden lg:block border-t border-gray-100 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <ul class="flex items-center gap-7 h-11 text-sm font-semibold text-gray-800 overflow-x-auto no-scrollbar">
+                    <li><a href="#" class="flex items-center gap-1.5 text-black hover:text-brand-accent transition"><i data-lucide="layout-grid" class="w-4 h-4"></i> All Categories</a></li>
+                    <li><a href="#" class="hover:text-brand-accent transition">Mobiles & Tablets</a></li>
+                    <li><a href="#" class="hover:text-brand-accent transition">Laptops & PCs</a></li>
+                    <li><a href="#" class="hover:text-brand-accent transition">TVs & Audio</a></li>
+                    <li><a href="#" class="hover:text-brand-accent transition">Large Appliances</a></li>
+                    <li><a href="#" class="hover:text-brand-accent transition">Small Appliances</a></li>
+                    <li><a href="#" class="hover:text-brand-accent transition">Gaming</a></li>
+                    <li><a href="#" class="flex items-center gap-1 text-brand-danger hover:opacity-80 transition"><i data-lucide="flame" class="w-4 h-4"></i> Deals</a></li>
+                    <li><a href="#" class="flex items-center gap-1 text-brand-green hover:opacity-80 transition"><i data-lucide="percent" class="w-4 h-4"></i> Installments</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Mobile Menu Drawer -->
+    <div id="mobileMenu" class="fixed inset-0 z-50 hidden">
+        <div class="absolute inset-0 bg-black/50 backdrop-blur-xs" id="mobileMenuOverlay"></div>
+        <div class="relative w-72 max-w-[85vw] h-full bg-white shadow-xl flex flex-col">
+            <div class="flex items-center justify-between p-4 border-b border-gray-200">
+                <span class="font-extrabold text-lg">MENU</span>
+                <button id="closeMobileMenu" class="p-2 rounded-lg hover:bg-gray-100"><i data-lucide="x" class="w-5 h-5"></i></button>
+            </div>
+            <div class="flex-1 overflow-y-auto p-4 space-y-1">
+                <a href="#" class="block px-3 py-2.5 rounded-lg font-semibold hover:bg-brand-gray">Mobiles & Tablets</a>
+                <a href="#" class="block px-3 py-2.5 rounded-lg font-semibold hover:bg-brand-gray">Laptops & PCs</a>
+                <a href="#" class="block px-3 py-2.5 rounded-lg font-semibold hover:bg-brand-gray">TVs & Audio</a>
+                <a href="#" class="block px-3 py-2.5 rounded-lg font-semibold hover:bg-brand-gray">Large Appliances</a>
+                <a href="#" class="block px-3 py-2.5 rounded-lg font-semibold hover:bg-brand-gray">Small Appliances</a>
+                <a href="#" class="block px-3 py-2.5 rounded-lg font-semibold hover:bg-brand-gray">Gaming</a>
+                <hr class="my-3 border-gray-200">
+                <a href="#" class="block px-3 py-2.5 rounded-lg font-semibold text-brand-danger hover:bg-red-50">Flash Deals</a>
+                <a href="#" class="block px-3 py-2.5 rounded-lg font-semibold text-brand-green hover:bg-green-50">Installments (MiniCash)</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-12">
+
+        <!-- 3. Hero Banner Carousel -->
+        <section class="relative rounded-2xl overflow-hidden placeholder-box group" aria-label="Hero Banner Carousel">
+            <div id="heroSlides" class="relative h-64 sm:h-80 md:h-[420px] w-full">
+                <!-- Slide 1 -->
+                <div class="hero-slide absolute inset-0 flex flex-col items-center justify-center text-center p-6 sm:p-12 transition-opacity duration-500 opacity-100">
+                    <span class="inline-block bg-black/10 text-black text-xs font-bold px-3 py-1 rounded-full mb-4 tracking-wider uppercase">Banner Slot 1</span>
+                    <h1 class="text-2xl sm:text-4xl md:text-5xl font-extrabold text-black tracking-tight max-w-2xl mb-3">
+                        Hero Banner Title Placeholder
+                    </h1>
+                    <p class="text-sm sm:text-base text-gray-600 max-w-lg mb-6">
+                        Subtitle or promotional offer description goes here. Ready for your main campaign image & copy.
+                    </p>
+                    <div class="flex items-center gap-3">
+                        <a href="#flash-deals" class="bg-black hover:bg-gray-800 text-white font-semibold text-sm sm:text-base px-7 py-3 rounded-full transition shadow-sm">
+                            Shop Now
+                        </a>
+                        <a href="#categories" class="bg-white hover:bg-gray-100 text-black border border-gray-300 font-semibold text-sm sm:text-base px-6 py-3 rounded-full transition">
+                            Learn More
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Slide 2 -->
+                <div class="hero-slide absolute inset-0 flex flex-col items-center justify-center text-center p-6 sm:p-12 transition-opacity duration-500 opacity-0 pointer-events-none bg-neutral-100">
+                    <span class="inline-block bg-brand-accent/15 text-brand-accent text-xs font-bold px-3 py-1 rounded-full mb-4 tracking-wider uppercase">Banner Slot 2</span>
+                    <h2 class="text-2xl sm:text-4xl md:text-5xl font-extrabold text-black tracking-tight max-w-2xl mb-3">
+                        Second Campaign Banner Placeholder
+                    </h2>
+                    <p class="text-sm sm:text-base text-gray-600 max-w-lg mb-6">
+                        Highlight your seasonal sale, installment plan, or exclusive product launch here.
+                    </p>
+                    <a href="#flash-deals" class="bg-black hover:bg-gray-800 text-white font-semibold text-sm sm:text-base px-7 py-3 rounded-full transition">
+                        Explore Offers
+                    </a>
+                </div>
+
+                <!-- Slide 3 -->
+                <div class="hero-slide absolute inset-0 flex flex-col items-center justify-center text-center p-6 sm:p-12 transition-opacity duration-500 opacity-0 pointer-events-none bg-stone-100">
+                    <span class="inline-block bg-brand-green/15 text-brand-green text-xs font-bold px-3 py-1 rounded-full mb-4 tracking-wider uppercase">Banner Slot 3</span>
+                    <h2 class="text-2xl sm:text-4xl md:text-5xl font-extrabold text-black tracking-tight max-w-2xl mb-3">
+                        Third Banner Placeholder
+                    </h2>
+                    <p class="text-sm sm:text-base text-gray-600 max-w-lg mb-6">
+                        Flexible installment banner or brand partnership spotlight slot.
+                    </p>
+                    <a href="#new-arrivals" class="bg-black hover:bg-gray-800 text-white font-semibold text-sm sm:text-base px-7 py-3 rounded-full transition">
+                        View Details
+                    </a>
+                </div>
+            </div>
+
+            <!-- Carousel Arrows -->
+            <button id="prevSlide" class="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 bg-white/90 hover:bg-black hover:text-white rounded-full shadow-md flex items-center justify-center transition" aria-label="Previous slide">
+                <i data-lucide="chevron-left" class="w-5 h-5"></i>
+            </button>
+            <button id="nextSlide" class="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 bg-white/90 hover:bg-black hover:text-white rounded-full shadow-md flex items-center justify-center transition" aria-label="Next slide">
+                <i data-lucide="chevron-right" class="w-5 h-5"></i>
+            </button>
+
+            <!-- Pagination Dots -->
+            <div class="absolute bottom-4 left-1/2 -translate-x-1/2 flex items-center gap-2">
+                <button class="hero-dot w-7 h-2 rounded-full bg-black transition-all" data-index="0"></button>
+                <button class="hero-dot w-2 h-2 rounded-full bg-black/30 hover:bg-black/60 transition-all" data-index="1"></button>
+                <button class="hero-dot w-2 h-2 rounded-full bg-black/30 hover:bg-black/60 transition-all" data-index="2"></button>
+            </div>
+        </section>
+
+        <!-- 4. Quick Categories Row (8 Slots) -->
+        <section id="categories">
+            <div class="flex items-center justify-between mb-5">
+                <h2 class="text-xl sm:text-2xl font-bold tracking-tight">Shop by Category</h2>
+                <a href="#" class="text-sm font-semibold hover:underline flex items-center gap-1">View All <i data-lucide="arrow-right" class="w-4 h-4"></i></a>
+            </div>
+            <div class="flex gap-4 sm:gap-6 overflow-x-auto no-scrollbar pb-2">
+                <!-- Category Slot Generator (8 items) -->
+                <div class="flex flex-col items-center shrink-0 w-20 sm:w-24 group cursor-pointer">
+                    <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-full placeholder-box flex items-center justify-center mb-2 group-hover:scale-105 transition">
+                        <i data-lucide="smartphone" class="w-7 h-7 text-gray-400"></i>
+                    </div>
+                    <span class="text-xs sm:text-sm font-semibold text-center leading-tight">Category 1</span>
+                </div>
+                <div class="flex flex-col items-center shrink-0 w-20 sm:w-24 group cursor-pointer">
+                    <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-full placeholder-box flex items-center justify-center mb-2 group-hover:scale-105 transition">
+                        <i data-lucide="laptop" class="w-7 h-7 text-gray-400"></i>
+                    </div>
+                    <span class="text-xs sm:text-sm font-semibold text-center leading-tight">Category 2</span>
+                </div>
+                <div class="flex flex-col items-center shrink-0 w-20 sm:w-24 group cursor-pointer">
+                    <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-full placeholder-box flex items-center justify-center mb-2 group-hover:scale-105 transition">
+                        <i data-lucide="tv" class="w-7 h-7 text-gray-400"></i>
+                    </div>
+                    <span class="text-xs sm:text-sm font-semibold text-center leading-tight">Category 3</span>
+                </div>
+                <div class="flex flex-col items-center shrink-0 w-20 sm:w-24 group cursor-pointer">
+                    <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-full placeholder-box flex items-center justify-center mb-2 group-hover:scale-105 transition">
+                        <i data-lucide="refrigerator" class="w-7 h-7 text-gray-400"></i>
+                    </div>
+                    <span class="text-xs sm:text-sm font-semibold text-center leading-tight">Category 4</span>
+                </div>
+                <div class="flex flex-col items-center shrink-0 w-20 sm:w-24 group cursor-pointer">
+                    <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-full placeholder-box flex items-center justify-center mb-2 group-hover:scale-105 transition">
+                        <i data-lucide="coffee" class="w-7 h-7 text-gray-400"></i>
+                    </div>
+                    <span class="text-xs sm:text-sm font-semibold text-center leading-tight">Category 5</span>
+                </div>
+                <div class="flex flex-col items-center shrink-0 w-20 sm:w-24 group cursor-pointer">
+                    <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-full placeholder-box flex items-center justify-center mb-2 group-hover:scale-105 transition">
+                        <i data-lucide="gamepad-2" class="w-7 h-7 text-gray-400"></i>
+                    </div>
+                    <span class="text-xs sm:text-sm font-semibold text-center leading-tight">Category 6</span>
+                </div>
+                <div class="flex flex-col items-center shrink-0 w-20 sm:w-24 group cursor-pointer">
+                    <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-full placeholder-box flex items-center justify-center mb-2 group-hover:scale-105 transition">
+                        <i data-lucide="headphones" class="w-7 h-7 text-gray-400"></i>
+                    </div>
+                    <span class="text-xs sm:text-sm font-semibold text-center leading-tight">Category 7</span>
+                </div>
+                <div class="flex flex-col items-center shrink-0 w-20 sm:w-24 group cursor-pointer">
+                    <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-full placeholder-box flex items-center justify-center mb-2 group-hover:scale-105 transition">
+                        <i data-lucide="watch" class="w-7 h-7 text-gray-400"></i>
+                    </div>
+                    <span class="text-xs sm:text-sm font-semibold text-center leading-tight">Category 8</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. Flash Deals Section (4 Empty Product Cards) -->
+        <section id="flash-deals">
+            <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+                <div class="flex items-center gap-3 flex-wrap">
+                    <h2 class="text-xl sm:text-2xl font-extrabold tracking-tight flex items-center gap-2">
+                        <span class="w-2.5 h-7 bg-brand-accent rounded-full inline-block"></span>
+                        Flash Deals
+                    </h2>
+                    <!-- Countdown Placeholder -->
+                    <div class="flex items-center gap-1.5 bg-black text-white text-xs sm:text-sm font-bold px-3 py-1.5 rounded-lg tracking-wider">
+                        <i data-lucide="clock" class="w-4 h-4 text-brand-accent"></i>
+                        <span id="countdown">00 : 00 : 00</span>
+                    </div>
+                </div>
+                <a href="#" class="text-sm font-semibold border border-gray-300 hover:border-black hover:bg-black hover:text-white px-4 py-1.5 rounded-full transition">
+                    View All
+                </a>
+            </div>
+
+            <!-- Responsive Product Grid -->
+            <div id="flashDealsGrid" class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5">
+                <!-- Cards injected cleanly by JS for DRY code -->
+            </div>
+        </section>
+
+        <!-- 6. Mid-Page Promo Banners -->
+        <section class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
+            <div class="h-44 sm:h-56 rounded-2xl placeholder-box flex flex-col items-center justify-center p-6 text-center">
+                <span class="text-xs font-bold uppercase tracking-widest text-gray-500 mb-2">Promo Banner Left</span>
+                <h3 class="text-lg sm:text-2xl font-bold mb-1">Banner Title Placeholder</h3>
+                <p class="text-xs sm:text-sm text-gray-500 mb-4">Short campaign subtitle goes here</p>
+                <button class="bg-black text-white text-xs sm:text-sm font-semibold px-5 py-2 rounded-full hover:bg-gray-800 transition">Shop Offer</button>
+            </div>
+            <div class="h-44 sm:h-56 rounded-2xl placeholder-box flex flex-col items-center justify-center p-6 text-center">
+                <span class="text-xs font-bold uppercase tracking-widest text-gray-500 mb-2">Promo Banner Right</span>
+                <h3 class="text-lg sm:text-2xl font-bold mb-1">Banner Title Placeholder</h3>
+                <p class="text-xs sm:text-sm text-gray-500 mb-4">Short campaign subtitle goes here</p>
+                <button class="bg-black text-white text-xs sm:text-sm font-semibold px-5 py-2 rounded-full hover:bg-gray-800 transition">Shop Offer</button>
+            </div>
+        </section>
+
+        <!-- 7. Featured Brands Row (6 Slots) -->
+        <section>
+            <div class="flex items-center justify-between mb-5">
+                <h2 class="text-xl sm:text-2xl font-bold tracking-tight">Featured Brands</h2>
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 sm:gap-4">
+                <div class="h-20 rounded-xl placeholder-box flex items-center justify-center text-sm font-bold text-gray-400">BRAND 1</div>
+                <div class="h-20 rounded-xl placeholder-box flex items-center justify-center text-sm font-bold text-gray-400">BRAND 2</div>
+                <div class="h-20 rounded-xl placeholder-box flex items-center justify-center text-sm font-bold text-gray-400">BRAND 3</div>
+                <div class="h-20 rounded-xl placeholder-box flex items-center justify-center text-sm font-bold text-gray-400">BRAND 4</div>
+                <div class="h-20 rounded-xl placeholder-box flex items-center justify-center text-sm font-bold text-gray-400">BRAND 5</div>
+                <div class="h-20 rounded-xl placeholder-box flex items-center justify-center text-sm font-bold text-gray-400">BRAND 6</div>
+            </div>
+        </section>
+
+        <!-- 8. New Arrivals / Best Sellers Section -->
+        <section id="new-arrivals">
+            <div class="flex items-center justify-between mb-6">
+                <h2 class="text-xl sm:text-2xl font-extrabold tracking-tight flex items-center gap-2">
+                    <span class="w-2.5 h-7 bg-black rounded-full inline-block"></span>
+                    New Arrivals
+                </h2>
+                <a href="#" class="text-sm font-semibold border border-gray-300 hover:border-black hover:bg-black hover:text-white px-4 py-1.5 rounded-full transition">
+                    View All
+                </a>
+            </div>
+            <div id="newArrivalsGrid" class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5">
+                <!-- Cards injected cleanly by JS -->
+            </div>
+        </section>
+
+    </main>
+
+    <!-- 9. Footer -->
+    <footer class="bg-brand-dark text-white mt-16 pt-12 pb-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 pb-10 border-b border-white/10">
+                <!-- Col 1: Brand & Newsletter -->
+                <div class="space-y-4">
+                    <div class="inline-block bg-white rounded-xl px-3 py-1.5 shadow-sm">
+                        <!-- Custom Inline SVG Logo (Footer) -->
+                        <svg viewBox="0 0 360 138" class="h-11 w-auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="MEZO Store Logo">
+                            <defs>
+                                <filter id="logoShadowFooter" x="-10%" y="-10%" width="125%" height="130%">
+                                    <feDropShadow dx="4" dy="7" stdDeviation="0" flood-color="#1b143b"/>
+                                </filter>
+                                <filter id="storeShadowFooter" x="-10%" y="-10%" width="120%" height="125%">
+                                    <feDropShadow dx="2" dy="4" stdDeviation="0" flood-color="#1b143b"/>
+                                </filter>
+                            </defs>
+                            <g filter="url(#logoShadowFooter)">
+                                <text x="14" y="88" font-family="'Inter', 'Arial Black', sans-serif" font-weight="900" font-size="78" letter-spacing="-3" fill="#FFFDF9" stroke="#1b143b" stroke-width="10" stroke-linejoin="round" paint-order="stroke fill">MEZ</text>
+                            </g>
+                            <g transform="translate(226, 6)">
+                                <path d="M52 26 C40 16, 20 18, 12 36 C4 54, 10 82, 26 94 C34 100, 42 97, 50 93 C58 97, 66 100, 74 94 C86 85, 92 68, 92 68 C78 64, 72 48, 84 36 C74 20, 62 18, 52 26 Z" fill="#1b143b" transform="translate(5, 7)"/>
+                                <path d="M52 26 C40 16, 20 18, 12 36 C4 54, 10 82, 26 94 C34 100, 42 97, 50 93 C58 97, 66 100, 74 94 C86 85, 92 68, 92 68 C78 64, 72 48, 84 36 C74 20, 62 18, 52 26 Z" fill="#FFFDF9" stroke="#1b143b" stroke-width="7" stroke-linejoin="round"/>
+                                <path d="M22 86 C32 94, 42 93, 50 88 C58 93, 68 94, 76 86 C82 80, 86 72, 87 69 C78 72, 70 76, 60 80 C44 86, 30 86, 22 86 Z" fill="#FCD5BE" opacity="0.85"/>
+                                <path d="M23 42 C25 34, 31 29, 38 28" fill="none" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round"/>
+                                <path d="M50 24 C48 14, 43 8, 38 5" fill="none" stroke="#1b143b" stroke-width="6.5" stroke-linecap="round"/>
+                                <path d="M52 22 C54 8, 68 2, 79 6 C77 18, 65 25, 52 22 Z" fill="#f15a24" stroke="#1b143b" stroke-width="5" stroke-linejoin="round"/>
+                            </g>
+                            <g filter="url(#storeShadowFooter)">
+                                <text x="180" y="128" text-anchor="middle" font-family="'Inter', 'Arial Black', sans-serif" font-weight="900" font-size="33" letter-spacing="1.5" fill="#FFFDF9" stroke="#1b143b" stroke-width="8" stroke-linejoin="round" paint-order="stroke fill">STORE</text>
+                            </g>
+                        </svg>
+                    </div>
+                    <p class="text-sm text-gray-400 leading-relaxed">
+                        MEZO Store — Add your tagline, customer service hours, or hotline here.
+                    </p>
+                    <form class="flex items-center gap-2 pt-1">
+                        <input type="email" placeholder="Your email address" class="flex-1 bg-white/10 border border-white/20 text-sm rounded-full px-4 py-2 text-white placeholder-gray-400 focus:outline-none focus:border-white">
+                        <button type="submit" class="bg-white text-black hover:bg-gray-200 text-sm font-bold px-4 py-2 rounded-full transition">Join</button>
+                    </form>
+                </div>
+
+                <!-- Col 2 -->
+                <div>
+                    <h4 class="font-bold text-sm uppercase tracking-wider mb-4">Customer Service</h4>
+                    <ul class="space-y-2.5 text-sm text-gray-400">
+                        <li><a href="#" class="hover:text-white transition">Help Center</a></li>
+                        <li><a href="#" class="hover:text-white transition">Track Your Order</a></li>
+                        <li><a href="#" class="hover:text-white transition">Return & Exchange Policy</a></li>
+                        <li><a href="#" class="hover:text-white transition">Warranty Information</a></li>
+                    </ul>
+                </div>
+
+                <!-- Col 3 -->
+                <div>
+                    <h4 class="font-bold text-sm uppercase tracking-wider mb-4">About & Services</h4>
+                    <ul class="space-y-2.5 text-sm text-gray-400">
+                        <li><a href="#" class="hover:text-white transition">About Us</a></li>
+                        <li><a href="#" class="hover:text-white transition">Installments (MiniCash)</a></li>
+                        <li><a href="#" class="hover:text-white transition">Store Locator</a></li>
+                        <li><a href="#" class="hover:text-white transition">Careers</a></li>
+                    </ul>
+                </div>
+
+                <!-- Col 4 -->
+                <div>
+                    <h4 class="font-bold text-sm uppercase tracking-wider mb-4">Connect & Pay</h4>
+                    <div class="flex items-center gap-3 mb-6">
+                        <a href="#" class="w-9 h-9 rounded-full bg-white/10 hover:bg-white hover:text-black flex items-center justify-center transition"><i data-lucide="facebook" class="w-4 h-4"></i></a>
+                        <a href="#" class="w-9 h-9 rounded-full bg-white/10 hover:bg-white hover:text-black flex items-center justify-center transition"><i data-lucide="instagram" class="w-4 h-4"></i></a>
+                        <a href="#" class="w-9 h-9 rounded-full bg-white/10 hover:bg-white hover:text-black flex items-center justify-center transition"><i data-lucide="youtube" class="w-4 h-4"></i></a>
+                    </div>
+                    <p class="text-xs text-gray-400 mb-2 font-semibold uppercase">Payment Methods</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="bg-white/10 text-[11px] font-bold px-2.5 py-1 rounded">VISA</span>
+                        <span class="bg-white/10 text-[11px] font-bold px-2.5 py-1 rounded">MASTERCARD</span>
+                        <span class="bg-white/10 text-[11px] font-bold px-2.5 py-1 rounded">CASH</span>
+                        <span class="bg-brand-green/20 text-brand-green text-[11px] font-bold px-2.5 py-1 rounded">INSTALLMENTS</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-500">
+                <p>&copy; 2026 MEZO Store. All rights reserved.</p>
+                <div class="flex items-center gap-4">
+                    <a href="#" class="hover:text-white transition">Privacy Policy</a>
+                    <a href="#" class="hover:text-white transition">Terms & Conditions</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Slide-Over Cart Drawer -->
+    <div id="cartDrawer" class="fixed inset-0 z-50 hidden">
+        <div class="absolute inset-0 bg-black/50 backdrop-blur-xs" id="cartOverlay"></div>
+        <div class="absolute right-0 top-0 h-full w-full max-w-md bg-white shadow-2xl flex flex-col">
+            <div class="flex items-center justify-between p-5 border-b border-gray-200">
+                <h3 class="text-lg font-extrabold flex items-center gap-2">
+                    <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+                    Shopping Cart (<span id="drawerCartCount">0</span>)
+                </h3>
+                <button id="closeCart" class="p-2 rounded-full hover:bg-gray-100 transition"><i data-lucide="x" class="w-5 h-5"></i></button>
+            </div>
+            
+            <div id="cartItemsContainer" class="flex-1 overflow-y-auto p-5">
+                <div id="emptyCartState" class="h-full flex flex-col items-center justify-center text-center text-gray-500">
+                    <div class="w-20 h-20 rounded-full bg-brand-gray flex items-center justify-center mb-4">
+                        <i data-lucide="shopping-cart" class="w-9 h-9 text-gray-300"></i>
+                    </div>
+                    <p class="font-bold text-black mb-1">Your cart is empty</p>
+                    <p class="text-sm">Click "Add to Cart" on any placeholder card to test the cart drawer.</p>
+                </div>
+                <div id="cartItemsList" class="space-y-3 hidden"></div>
+            </div>
+
+            <div class="p-5 border-t border-gray-200 bg-brand-light space-y-3">
+                <div class="flex items-center justify-between text-sm font-semibold">
+                    <span class="text-gray-600">Subtotal</span>
+                    <span id="cartSubtotal" class="text-lg font-extrabold text-black">0 EGP</span>
+                </div>
+                <button class="w-full bg-black hover:bg-gray-800 text-white font-bold py-3.5 rounded-full transition">
+                    Proceed to Checkout
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Product Quick View Modal (4-Image Gallery) -->
+    <div id="quickViewModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="qvTitle">
+        <div class="absolute inset-0 bg-black/60 backdrop-blur-xs" id="quickViewOverlay"></div>
+        <div class="relative bg-white rounded-3xl shadow-2xl w-full max-w-4xl max-h-[92vh] overflow-y-auto flex flex-col md:flex-row">
+            <!-- Close Button -->
+            <button id="closeQuickView" class="absolute top-4 right-4 z-20 w-9 h-9 rounded-full bg-white/95 hover:bg-black hover:text-white shadow-md flex items-center justify-center transition" aria-label="Close quick view">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+
+            <!-- Left: Large Active Image + 4 Thumbnails -->
+            <div class="w-full md:w-1/2 bg-gradient-to-b from-gray-50 to-white p-5 sm:p-7 flex flex-col justify-between border-b md:border-b-0 md:border-r border-gray-100">
+                <div class="relative aspect-square rounded-2xl bg-white border border-gray-100 flex items-center justify-center overflow-hidden mb-4">
+                    <span id="qvDiscount" class="absolute top-3 left-3 z-10 bg-brand-accent text-white text-xs font-extrabold px-2.5 py-1 rounded-md shadow-xs">-9%</span>
+                    <img id="qvMainImage" src="" alt="Product view" class="w-full h-full object-contain p-3 transition-opacity duration-200">
+                    <!-- Prev / Next Arrows -->
+                    <button id="qvPrevBtn" type="button" class="absolute left-2.5 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white/90 hover:bg-black hover:text-white shadow flex items-center justify-center transition" aria-label="Previous image">
+                        <i data-lucide="chevron-left" class="w-5 h-5"></i>
+                    </button>
+                    <button id="qvNextBtn" type="button" class="absolute right-2.5 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white/90 hover:bg-black hover:text-white shadow flex items-center justify-center transition" aria-label="Next image">
+                        <i data-lucide="chevron-right" class="w-5 h-5"></i>
+                    </button>
+                </div>
+
+                <!-- 4 Clickable Thumbnails -->
+                <div id="qvThumbnails" class="grid grid-cols-4 gap-2.5">
+                    <!-- Populated via JS -->
+                </div>
+            </div>
+
+            <!-- Right: Product Details -->
+            <div class="w-full md:w-1/2 p-6 sm:p-8 flex flex-col justify-between space-y-5">
+                <div class="space-y-4">
+                    <div>
+                        <span id="qvBrand" class="text-xs font-semibold text-gray-400 uppercase tracking-wider">Apple • Smartphone</span>
+                        <h3 id="qvTitle" class="text-xl sm:text-2xl font-extrabold text-black mt-1 leading-tight">Apple iPhone 13 (128GB)</h3>
+                    </div>
+
+                    <!-- Color / View Indicator -->
+                    <div class="flex items-center gap-2 text-sm">
+                        <span class="font-semibold text-gray-600" id="qvViewLabelTitle">View:</span>
+                        <span id="qvColorIndicator" class="inline-flex items-center gap-1.5 bg-gray-100 text-black font-bold text-xs px-3 py-1 rounded-full">
+                            <span id="qvColorDot" class="w-2.5 h-2.5 rounded-full bg-pink-200 border border-pink-300"></span>
+                            <span id="qvViewLabel">Pink Front &amp; Back</span>
+                        </span>
+                    </div>
+
+                    <!-- Price Block -->
+                    <div class="flex items-baseline gap-3 pt-1">
+                        <span id="qvPrice" class="text-2xl sm:text-3xl font-extrabold text-black">24,999 EGP</span>
+                        <span id="qvOldPrice" class="text-base text-gray-400 line-through">27,500 EGP</span>
+                    </div>
+
+                    <!-- Installment Badge -->
+                    <div class="inline-flex items-center gap-1.5 bg-brand-green/10 text-brand-green text-xs sm:text-sm font-bold px-3 py-1.5 rounded-lg">
+                        <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+                        <span id="qvInstallment">From 1,250 EGP/mo</span>
+                    </div>
+
+                    <!-- Quick Highlights -->
+                    <ul id="qvHighlights" class="text-xs sm:text-sm text-gray-600 space-y-1.5 pt-2 border-t border-gray-100">
+                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-brand-green shrink-0"></i> 6.1-inch Super Retina XDR display</li>
+                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-brand-green shrink-0"></i> Dual 12MP camera system with Cinematic mode</li>
+                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-brand-green shrink-0"></i> A15 Bionic chip • 128GB Storage</li>
+                    </ul>
+                </div>
+
+                <!-- Action Button -->
+                <div class="space-y-2.5 pt-2">
+                    <button id="qvAddToCartBtn" type="button" class="w-full bg-black hover:bg-gray-800 active:scale-[0.98] text-white font-bold py-3.5 rounded-full transition flex items-center justify-center gap-2">
+                        <i data-lucide="shopping-cart" class="w-4 h-4"></i>
+                        <span id="qvAddToCartText">Add to Cart</span>
+                    </button>
+                    <p id="qvFileHint" class="text-[11px] text-center text-gray-400 font-mono">images/iphone13-pink.jpg</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // First Real Product Data: Apple iPhone 13 (128GB) with 4-image gallery
+        const featuredIPhone13 = {
+            id: 1,
+            brand: 'Apple • Smartphone',
+            brandAr: 'أبل • هاتف ذكي',
+            title: 'Apple iPhone 13 (128GB)',
+            titleAr: 'أبل آيفون 13 (128 جيجابايت)',
+            price: '24,999 EGP',
+            priceNum: 24999,
+            oldPrice: '27,500 EGP',
+            discount: '-9%',
+            installment: 'From 1,250 EGP/mo',
+            installmentAr: 'تقسيط: 1,250 ج.م / شهرياً',
+            images: [
+                {
+                    // Drop your real photo at: images/iphone13-pink.jpg
+                    src: 'images/iphone13-pink.jpg',
+                    label: 'Pink Front & Back',
+                    labelAr: 'بينك أمام وخلف',
+                    dotColor: '#F3D0D7',
+                    fallback: 'data:image/svg+xml;utf8,' + encodeURIComponent(`
+                        <svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+                            <rect width="400" height="400" fill="#FFFFFF"/>
+                            <!-- Front iPhone -->
+                            <rect x="82" y="34" width="146" height="312" rx="28" fill="#1F1F1F" stroke="#E5C5C1" stroke-width="4"/>
+                            <rect x="89" y="42" width="132" height="296" rx="22" fill="url(#pinkScreen)"/>
+                            <rect x="132" y="42" width="46" height="14" rx="7" fill="#111111"/>
+                            <defs>
+                                <linearGradient id="pinkScreen" x1="0" y1="0" x2="1" y2="1">
+                                    <stop offset="0%" stop-color="#FCE4EC"/>
+                                    <stop offset="45%" stop-color="#F48FB1"/>
+                                    <stop offset="100%" stop-color="#AD1457"/>
+                                </linearGradient>
+                                <linearGradient id="pinkBack" x1="0" y1="0" x2="1" y2="1">
+                                    <stop offset="0%" stop-color="#FCECEE"/>
+                                    <stop offset="100%" stop-color="#F0D0D5"/>
+                                </linearGradient>
+                            </defs>
+                            <!-- Back iPhone -->
+                            <rect x="168" y="68" width="144" height="288" rx="26" fill="url(#pinkBack)" stroke="#E3BDC2" stroke-width="3"/>
+                            <rect x="179" y="80" width="60" height="60" rx="15" fill="#F4DADF" stroke="#FFFFFF" stroke-width="1.5"/>
+                            <circle cx="196" cy="97" r="11" fill="#1E293B" stroke="#E3BDC2" stroke-width="2"/>
+                            <circle cx="196" cy="97" r="5" fill="#3B82F6" opacity="0.6"/>
+                            <circle cx="222" cy="123" r="11" fill="#1E293B" stroke="#E3BDC2" stroke-width="2"/>
+                            <circle cx="222" cy="123" r="5" fill="#3B82F6" opacity="0.6"/>
+                            <circle cx="222" cy="97" r="4.5" fill="#FEF3C7"/>
+                            <!-- Minimal Apple Mark -->
+                            <path d="M242 206c-3-2-7-1.5-9 0-2 1.5-4 1.5-6 0-3-2-7-1-9 2.5-3.5 5-2.5 13.5 1.5 19.5 2 3 4.5 6.5 8 6.5 3.2 0 4.5-2 8.2-2 3.8 0 5 2 8.3 2 3.5 0 5.8-3.2 7.8-6.2 2.4-3.6 3.4-7.2 3.4-7.4-.1 0-6.5-2.6-6.6-10 0-6.2 5-9.2 5.3-9.3-3-4.3-7.5-4.8-9-5-2.6-.2-5.5 1.5-6.9 1.5z" fill="#334155" opacity="0.75"/>
+                            <text x="200" y="382" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#9CA3AF">iPhone 13 • Pink</text>
+                        </svg>
+                    `)
+                },
+                {
+                    // Drop your real photo at: images/iphone13-midnight.jpg
+                    src: 'images/iphone13-midnight.jpg',
+                    label: 'Midnight Front & Back Close-up',
+                    labelAr: 'ميدنايت أمام وخلف',
+                    dotColor: '#1E293B',
+                    fallback: 'data:image/svg+xml;utf8,' + encodeURIComponent(`
+                        <svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+                            <rect width="400" height="400" fill="#F8FAFC"/>
+                            <defs>
+                                <linearGradient id="midScreen" x1="0" y1="0" x2="1" y2="1">
+                                    <stop offset="0%" stop-color="#4A1D96"/>
+                                    <stop offset="55%" stop-color="#BE185D"/>
+                                    <stop offset="100%" stop-color="#0EA5E9"/>
+                                </linearGradient>
+                                <linearGradient id="midBody" x1="0" y1="0" x2="1" y2="1">
+                                    <stop offset="0%" stop-color="#334155"/>
+                                    <stop offset="100%" stop-color="#0F172A"/>
+                                </linearGradient>
+                            </defs>
+                            <!-- Angled Front Screen -->
+                            <g transform="rotate(-18 250 180)">
+                                <rect x="165" y="40" width="180" height="320" rx="28" fill="#0F172A" stroke="#475569" stroke-width="4"/>
+                                <rect x="173" y="48" width="164" height="304" rx="22" fill="url(#midScreen)"/>
+                                <rect x="225" y="48" width="60" height="16" rx="8" fill="#020617"/>
+                            </g>
+                            <!-- Foreground Midnight Back Close-up -->
+                            <rect x="0" y="160" width="290" height="240" rx="34" fill="url(#midBody)" stroke="#475569" stroke-width="3"/>
+                            <rect x="24" y="188" width="108" height="108" rx="24" fill="#1E293B" stroke="#334155" stroke-width="2"/>
+                            <circle cx="56" cy="220" r="20" fill="#020617" stroke="#475569" stroke-width="2"/>
+                            <circle cx="56" cy="220" r="9" fill="#3B82F6" opacity="0.65"/>
+                            <circle cx="100" cy="264" r="20" fill="#020617" stroke="#475569" stroke-width="2"/>
+                            <circle cx="100" cy="264" r="9" fill="#3B82F6" opacity="0.65"/>
+                            <circle cx="100" cy="220" r="8" fill="#FEF3C7"/>
+                            <text x="200" y="382" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#94A3B8">iPhone 13 • Midnight</text>
+                        </svg>
+                    `)
+                },
+                {
+                    // Drop your real photo at: images/iphone13-camera.jpg
+                    src: 'images/iphone13-camera.jpg',
+                    label: 'Midnight Dual Camera Close-up',
+                    labelAr: 'تفاصيل الكاميرا المزدوجة',
+                    dotColor: '#334155',
+                    fallback: 'data:image/svg+xml;utf8,' + encodeURIComponent(`
+                        <svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+                            <rect width="400" height="400" fill="#F8FAFC"/>
+                            <defs>
+                                <radialGradient id="camLens" cx="40%" cy="40%" r="60%">
+                                    <stop offset="0%" stop-color="#3B82F6"/>
+                                    <stop offset="35%" stop-color="#0F172A"/>
+                                    <stop offset="100%" stop-color="#020617"/>
+                                </radialGradient>
+                            </defs>
+                            <!-- Body Corner -->
+                            <rect x="44" y="44" width="356" height="356" rx="68" fill="#1E293B" stroke="#475569" stroke-width="6"/>
+                            <!-- Camera Bump -->
+                            <rect x="84" y="84" width="212" height="212" rx="44" fill="#273449" stroke="#334155" stroke-width="4"/>
+                            <!-- Lens 1 -->
+                            <circle cx="144" cy="144" r="44" fill="#0F172A" stroke="#64748B" stroke-width="4"/>
+                            <circle cx="144" cy="144" r="32" fill="url(#camLens)"/>
+                            <circle cx="132" cy="132" r="7" fill="#93C5FD" opacity="0.65"/>
+                            <!-- Lens 2 -->
+                            <circle cx="236" cy="236" r="44" fill="#0F172A" stroke="#64748B" stroke-width="4"/>
+                            <circle cx="236" cy="236" r="32" fill="url(#camLens)"/>
+                            <circle cx="224" cy="224" r="7" fill="#93C5FD" opacity="0.65"/>
+                            <!-- True Tone Flash -->
+                            <circle cx="236" cy="144" r="18" fill="#FEF3C7" stroke="#94A3B8" stroke-width="2"/>
+                            <!-- Mic -->
+                            <circle cx="144" cy="236" r="7" fill="#0F172A" stroke="#475569" stroke-width="2"/>
+                            <text x="200" y="376" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#CBD5E1">Dual 12MP Camera System</text>
+                        </svg>
+                    `)
+                },
+                {
+                    // Drop your real photo at: images/iphone13-display.jpg
+                    src: 'images/iphone13-display.jpg',
+                    label: 'Super Retina XDR Display',
+                    labelAr: 'شاشة Super Retina XDR',
+                    dotColor: '#38BDF8',
+                    fallback: 'data:image/svg+xml;utf8,' + encodeURIComponent(`
+                        <svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+                            <rect width="400" height="400" fill="#FFFFFF"/>
+                            <defs>
+                                <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+                                    <stop offset="0%" stop-color="#0284C7"/>
+                                    <stop offset="65%" stop-color="#7DD3FC"/>
+                                    <stop offset="66%" stop-color="#65A30D"/>
+                                    <stop offset="100%" stop-color="#3F6212"/>
+                                </linearGradient>
+                            </defs>
+                            <!-- Landscape Phone Frame -->
+                            <rect x="20" y="106" width="360" height="184" rx="30" fill="#18181B" stroke="#E7E5E4" stroke-width="5"/>
+                            <rect x="28" y="114" width="344" height="168" rx="22" fill="url(#skyGrad)"/>
+                            <!-- Clouds -->
+                            <circle cx="110" cy="160" r="18" fill="#FFFFFF" opacity="0.85"/>
+                            <circle cx="132" cy="156" r="22" fill="#FFFFFF" opacity="0.85"/>
+                            <circle cx="290" cy="152" r="20" fill="#FFFFFF" opacity="0.8"/>
+                            <circle cx="315" cy="158" r="16" fill="#FFFFFF" opacity="0.8"/>
+                            <!-- Sun/Highlight -->
+                            <circle cx="205" cy="195" r="24" fill="#FDE047" opacity="0.5"/>
+                            <!-- Left Notch -->
+                            <rect x="28" y="168" width="14" height="60" rx="7" fill="#09090B"/>
+                            <text x="200" y="328" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#9CA3AF">6.1" Super Retina XDR Display</text>
+                        </svg>
+                    `)
+                }
+            ]
+        };
+
+        let activeGalleryIndex = 0;
+
+        // Helper to set an image src with its inline SVG fallback
+        function applyGalleryImage(imgEl, index) {
+            const slide = featuredIPhone13.images[index];
+            if (!slide || !imgEl) return;
+            imgEl.onerror = function() {
+                this.onerror = null;
+                this.src = slide.fallback;
+            };
+            imgEl.src = slide.src;
+            imgEl.alt = `${featuredIPhone13.title} - ${slide.label}`;
+        }
+
+        // Switch active image on the Product Card AND sync Quick View if open
+        function setIPhoneGalleryIndex(index) {
+            const total = featuredIPhone13.images.length;
+            activeGalleryIndex = (index + total) % total;
+
+            // Update card main image
+            const cardImg = document.getElementById('iphone13CardImg');
+            if (cardImg) applyGalleryImage(cardImg, activeGalleryIndex);
+
+            // Update card thumbnail ring states
+            document.querySelectorAll('.card-thumb-btn').forEach((btn, i) => {
+                btn.classList.toggle('border-black', i === activeGalleryIndex);
+                btn.classList.toggle('ring-1', i === activeGalleryIndex);
+                btn.classList.toggle('ring-black', i === activeGalleryIndex);
+                btn.classList.toggle('border-gray-200', i !== activeGalleryIndex);
+                btn.classList.toggle('opacity-70', i !== activeGalleryIndex);
+            });
+
+            // Sync Quick View Modal
+            syncQuickViewUI();
+        }
+
+        function syncQuickViewUI() {
+            const slide = featuredIPhone13.images[activeGalleryIndex];
+            const isRTL = document.documentElement.dir === 'rtl';
+
+            const qvMainImage = document.getElementById('qvMainImage');
+            if (qvMainImage) applyGalleryImage(qvMainImage, activeGalleryIndex);
+
+            const qvBrand = document.getElementById('qvBrand');
+            const qvTitle = document.getElementById('qvTitle');
+            const qvInstallment = document.getElementById('qvInstallment');
+            const qvAddText = document.getElementById('qvAddToCartText');
+            const qvViewLabelTitle = document.getElementById('qvViewLabelTitle');
+            const qvViewLabel = document.getElementById('qvViewLabel');
+            const qvColorDot = document.getElementById('qvColorDot');
+            const qvFileHint = document.getElementById('qvFileHint');
+
+            if (qvBrand) qvBrand.textContent = isRTL ? featuredIPhone13.brandAr : featuredIPhone13.brand;
+            if (qvTitle) qvTitle.textContent = isRTL ? featuredIPhone13.titleAr : featuredIPhone13.title;
+            if (qvInstallment) qvInstallment.textContent = isRTL ? featuredIPhone13.installmentAr : featuredIPhone13.installment;
+            if (qvAddText) qvAddText.textContent = isRTL ? 'أضف إلى السلة' : 'Add to Cart';
+            if (qvViewLabelTitle) qvViewLabelTitle.textContent = isRTL ? 'العرض:' : 'View:';
+            if (qvViewLabel) qvViewLabel.textContent = isRTL ? slide.labelAr : slide.label;
+            if (qvColorDot) qvColorDot.style.backgroundColor = slide.dotColor;
+            if (qvFileHint) qvFileHint.textContent = slide.src;
+
+            // Update modal thumbnail borders
+            document.querySelectorAll('.qv-thumb-btn').forEach((btn, i) => {
+                btn.classList.toggle('border-black', i === activeGalleryIndex);
+                btn.classList.toggle('ring-2', i === activeGalleryIndex);
+                btn.classList.toggle('ring-black/20', i === activeGalleryIndex);
+                btn.classList.toggle('border-gray-200', i !== activeGalleryIndex);
+                btn.classList.toggle('opacity-70', i !== activeGalleryIndex);
+            });
+        }
+
+        // Open / Close Quick View Modal
+        function openQuickView(startIndex = activeGalleryIndex) {
+            setIPhoneGalleryIndex(startIndex);
+            const modal = document.getElementById('quickViewModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+            lucide.createIcons();
+        }
+
+        function closeQuickView() {
+            const modal = document.getElementById('quickViewModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.body.style.overflow = '';
+        }
+
+        // Featured Product Card Renderer (First Real Product Slot with 4-image gallery)
+        function createFeaturedProductCard(product) {
+            const isRTL = document.documentElement.dir === 'rtl';
+            const displayBrand = isRTL ? product.brandAr : product.brand;
+            const displayTitle = isRTL ? product.titleAr : product.title;
+            const displayInstallment = isRTL ? product.installmentAr : product.installment;
+            const addBtnText = isRTL ? 'أضف إلى السلة' : 'Add to Cart';
+            const viewPhotosText = isRTL ? 'عرض الصور' : 'View Photos';
+
+            const thumbsHtml = product.images.map((img, i) => `
+                <button type="button" onclick="event.stopPropagation(); setIPhoneGalleryIndex(${i});" 
+                    class="card-thumb-btn aspect-square rounded-lg overflow-hidden bg-white border ${i === 0 ? 'border-black ring-1 ring-black' : 'border-gray-200 opacity-70'} hover:opacity-100 transition p-0.5"
+                    aria-label="View ${img.label}">
+                    <img src="${img.src}" onerror="this.onerror=null;this.src='${img.fallback.replace(/'/g, '%27')}';" alt="${img.label}" class="w-full h-full object-contain rounded">
+                </button>
+            `).join('');
+
+            return `
+                <article id="featured-iphone-13" class="bg-white border border-brand-border rounded-2xl p-3 sm:p-4 flex flex-col hover:shadow-lg transition-shadow duration-200 group">
+                    <!-- Interactive 4-Image Gallery Container -->
+                    <div class="relative aspect-square rounded-xl bg-gradient-to-b from-gray-50 to-white border border-gray-100 flex items-center justify-center p-2 mb-2.5 overflow-hidden cursor-pointer" onclick="openQuickView(activeGalleryIndex)">
+                        <!-- Discount Badge -->
+                        <span class="absolute top-2.5 left-2.5 z-10 bg-brand-accent text-white text-[10px] sm:text-xs font-extrabold px-2 py-0.5 rounded-md shadow-xs">
+                            ${product.discount}
+                        </span>
+                        <!-- Wishlist Heart Button -->
+                        <button type="button" onclick="event.stopPropagation(); toggleWishlist(this);" class="absolute top-2 right-2 z-10 w-8 h-8 rounded-full bg-white shadow-sm flex items-center justify-center text-gray-400 hover:text-brand-danger transition" aria-label="Add to wishlist">
+                            <i data-lucide="heart" class="w-4 h-4"></i>
+                        </button>
+                        <!-- Main Active Image -->
+                        <img id="iphone13CardImg" src="${product.images[0].src}" 
+                            onerror="this.onerror=null;this.src='${product.images[0].fallback.replace(/'/g, '%27')}';"
+                            alt="${product.title}" 
+                            class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-300">
+                        <!-- Prev / Next Arrows -->
+                        <button type="button" onclick="event.stopPropagation(); setIPhoneGalleryIndex(activeGalleryIndex - 1);" 
+                            class="absolute left-1.5 top-1/2 -translate-y-1/2 z-10 w-7 h-7 rounded-full bg-white/90 hover:bg-black hover:text-white shadow flex items-center justify-center transition opacity-90 sm:opacity-0 sm:group-hover:opacity-100" aria-label="Previous photo">
+                            <i data-lucide="chevron-left" class="w-4 h-4"></i>
+                        </button>
+                        <button type="button" onclick="event.stopPropagation(); setIPhoneGalleryIndex(activeGalleryIndex + 1);" 
+                            class="absolute right-1.5 top-1/2 -translate-y-1/2 z-10 w-7 h-7 rounded-full bg-white/90 hover:bg-black hover:text-white shadow flex items-center justify-center transition opacity-90 sm:opacity-0 sm:group-hover:opacity-100" aria-label="Next photo">
+                            <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                        </button>
+                        <!-- View Photos Pill -->
+                        <button type="button" onclick="event.stopPropagation(); openQuickView(activeGalleryIndex);" 
+                            class="absolute bottom-2 right-2 z-10 inline-flex items-center gap-1 bg-black/75 hover:bg-black text-white text-[10px] font-semibold px-2 py-1 rounded-full backdrop-blur-xs transition">
+                            <i data-lucide="expand" class="w-3 h-3"></i>
+                            <span data-i18n-view-photos>${viewPhotosText}</span>
+                        </button>
+                    </div>
+
+                    <!-- 4 Clickable Mini-Thumbnails -->
+                    <div class="grid grid-cols-4 gap-1.5 mb-3">
+                        ${thumbsHtml}
+                    </div>
+
+                    <!-- Brand / Category -->
+                    <span class="text-[11px] font-semibold text-gray-400 uppercase tracking-wider mb-1" data-i18n-brand>${displayBrand}</span>
+                    
+                    <!-- Product Title -->
+                    <h3 onclick="openQuickView(activeGalleryIndex)" class="text-xs sm:text-sm font-bold text-black leading-snug line-clamp-2 mb-2 min-h-[2.5rem] cursor-pointer hover:underline" data-i18n-title>
+                        ${displayTitle}
+                    </h3>
+
+                    <!-- Price & Actions -->
+                    <div class="mt-auto space-y-2">
+                        <div class="flex items-baseline gap-2 flex-wrap">
+                            <span class="text-base sm:text-lg font-extrabold text-black">${product.price}</span>
+                            <span class="text-xs text-gray-400 line-through">${product.oldPrice}</span>
+                        </div>
+
+                        <!-- Installment Badge -->
+                        <div class="inline-flex items-center gap-1 bg-brand-green/10 text-brand-green text-[10px] sm:text-[11px] font-bold px-2 py-1 rounded-md">
+                            <i data-lucide="check-circle-2" class="w-3 h-3"></i>
+                            <span data-i18n-installment>${displayInstallment}</span>
+                        </div>
+
+                        <!-- Add to Cart Button -->
+                        <button onclick="addToCart('${product.title}', '${product.price}', ${product.priceNum}, true)" 
+                            class="w-full bg-black hover:bg-gray-800 active:scale-[0.98] text-white text-xs sm:text-sm font-bold py-2.5 sm:py-3 rounded-full transition flex items-center justify-center gap-1.5">
+                            <i data-lucide="shopping-cart" class="w-4 h-4"></i>
+                            <span data-i18n-add>${addBtnText}</span>
+                        </button>
+                    </div>
+                </article>
+            `;
+        }
+
+        // Render Quick View thumbnails
+        const qvThumbnails = document.getElementById('qvThumbnails');
+        if (qvThumbnails) {
+            qvThumbnails.innerHTML = featuredIPhone13.images.map((img, i) => `
+                <button type="button" onclick="setIPhoneGalleryIndex(${i})" 
+                    class="qv-thumb-btn aspect-square rounded-xl overflow-hidden bg-white border ${i === 0 ? 'border-black ring-2 ring-black/20' : 'border-gray-200 opacity-70'} hover:opacity-100 transition p-1"
+                    aria-label="Select ${img.label}">
+                    <img src="${img.src}" onerror="this.onerror=null;this.src='${img.fallback.replace(/'/g, '%27')}';" alt="${img.label}" class="w-full h-full object-contain rounded-lg">
+                </button>
+            `).join('');
+        }
+
+        // Quick View Modal Listeners
+        document.getElementById('closeQuickView').addEventListener('click', closeQuickView);
+        document.getElementById('quickViewOverlay').addEventListener('click', closeQuickView);
+        document.getElementById('qvPrevBtn').addEventListener('click', () => setIPhoneGalleryIndex(activeGalleryIndex - 1));
+        document.getElementById('qvNextBtn').addEventListener('click', () => setIPhoneGalleryIndex(activeGalleryIndex + 1));
+        document.getElementById('qvAddToCartBtn').addEventListener('click', () => {
+            addToCart(featuredIPhone13.title, featuredIPhone13.price, featuredIPhone13.priceNum, true);
+            closeQuickView();
+        });
+        document.addEventListener('keydown', (e) => {
+            const modal = document.getElementById('quickViewModal');
+            if (!modal.classList.contains('hidden')) {
+                if (e.key === 'Escape') closeQuickView();
+                if (e.key === 'ArrowLeft') setIPhoneGalleryIndex(activeGalleryIndex - 1);
+                if (e.key === 'ArrowRight') setIPhoneGalleryIndex(activeGalleryIndex + 1);
+            }
+        });
+
+        // Product Card Template Generator (Clean Empty Placeholders)
+        function createProductCard(id, sectionPrefix) {
+            return `
+                <article class="bg-white border border-brand-border rounded-2xl p-3 sm:p-4 flex flex-col hover:shadow-lg transition-shadow duration-200 group">
+                    <!-- Image Placeholder Box -->
+                    <div class="relative aspect-square rounded-xl placeholder-box flex flex-col items-center justify-center mb-3 overflow-hidden">
+                        <!-- Discount Badge Slot -->
+                        <span class="absolute top-2.5 left-2.5 bg-brand-accent text-white text-[10px] sm:text-xs font-extrabold px-2 py-0.5 rounded-md">
+                            -00%
+                        </span>
+                        <!-- Wishlist Heart Button -->
+                        <button onclick="toggleWishlist(this)" class="absolute top-2 right-2 w-8 h-8 rounded-full bg-white shadow-sm flex items-center justify-center text-gray-400 hover:text-brand-danger transition" aria-label="Add to wishlist">
+                            <i data-lucide="heart" class="w-4 h-4"></i>
+                        </button>
+                        <!-- Placeholder Icon & Label -->
+                        <i data-lucide="image" class="w-8 h-8 sm:w-10 sm:h-10 text-gray-300 mb-1.5"></i>
+                        <span class="text-[10px] sm:text-xs font-semibold text-gray-400">Product Image ${id}</span>
+                    </div>
+
+                    <!-- Brand / Category Placeholder -->
+                    <span class="text-[11px] font-semibold text-gray-400 uppercase tracking-wider mb-1">Brand / Category</span>
+                    
+                    <!-- Product Title Placeholder -->
+                    <h3 class="text-xs sm:text-sm font-bold text-black leading-snug line-clamp-2 mb-2 min-h-[2.5rem]">
+                        Product Title Placeholder Slot #${id} — Ready to Edit
+                    </h3>
+
+                    <!-- Price Placeholder -->
+                    <div class="mt-auto space-y-2">
+                        <div class="flex items-baseline gap-2 flex-wrap">
+                            <span class="text-base sm:text-lg font-extrabold text-black">0,000 EGP</span>
+                            <span class="text-xs text-gray-400 line-through">0,000 EGP</span>
+                        </div>
+
+                        <!-- Installment / MiniCash Badge -->
+                        <div class="inline-flex items-center gap-1 bg-brand-green/10 text-brand-green text-[10px] sm:text-[11px] font-bold px-2 py-1 rounded-md">
+                            <i data-lucide="check-circle-2" class="w-3 h-3"></i>
+                            <span>Installment: 000 EGP / mo</span>
+                        </div>
+
+                        <!-- Add to Cart Button -->
+                        <button onclick="addToCart('${sectionPrefix} Product #${id}', '0,000 EGP', 0, false)" 
+                            class="w-full bg-black hover:bg-gray-800 active:scale-[0.98] text-white text-xs sm:text-sm font-bold py-2.5 sm:py-3 rounded-full transition flex items-center justify-center gap-1.5">
+                            <i data-lucide="shopping-cart" class="w-4 h-4"></i>
+                            Add to Cart
+                        </button>
+                    </div>
+                </article>
+            `;
+        }
+
+        // Render Featured iPhone 13 in Slot #1 + 3 placeholders in Flash Deals, & 4 placeholders in New Arrivals
+        const flashDealsGrid = document.getElementById('flashDealsGrid');
+        const newArrivalsGrid = document.getElementById('newArrivalsGrid');
+        
+        flashDealsGrid.innerHTML = createFeaturedProductCard(featuredIPhone13) + [2, 3, 4].map(i => createProductCard(i, 'Flash Deal')).join('');
+        newArrivalsGrid.innerHTML = [5, 6, 7, 8].map(i => createProductCard(i, 'New Arrival')).join('');
+        lucide.createIcons();
+
+        // Hero Carousel Logic
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.hero-slide');
+        const dots = document.querySelectorAll('.hero-dot');
+
+        function showSlide(index) {
+            currentSlide = (index + slides.length) % slides.length;
+            slides.forEach((slide, i) => {
+                if (i === currentSlide) {
+                    slide.classList.remove('opacity-0', 'pointer-events-none');
+                    slide.classList.add('opacity-100');
+                } else {
+                    slide.classList.add('opacity-0', 'pointer-events-none');
+                    slide.classList.remove('opacity-100');
+                }
+            });
+            dots.forEach((dot, i) => {
+                if (i === currentSlide) {
+                    dot.classList.remove('w-2', 'bg-black/30');
+                    dot.classList.add('w-7', 'bg-black');
+                } else {
+                    dot.classList.add('w-2', 'bg-black/30');
+                    dot.classList.remove('w-7', 'bg-black');
+                }
+            });
+        }
+
+        document.getElementById('prevSlide').addEventListener('click', () => showSlide(currentSlide - 1));
+        document.getElementById('nextSlide').addEventListener('click', () => showSlide(currentSlide + 1));
+        dots.forEach(dot => {
+            dot.addEventListener('click', () => showSlide(parseInt(dot.dataset.index)));
+        });
+
+        // Auto-advance carousel every 6 seconds
+        setInterval(() => showSlide(currentSlide + 1), 6000);
+
+        // Wishlist Toggle
+        let wishlistCount = 0;
+        function toggleWishlist(btn) {
+            const icon = btn.querySelector('svg');
+            const isActive = btn.classList.toggle('text-brand-danger');
+            btn.classList.toggle('text-gray-400', !isActive);
+            if (isActive) {
+                icon.setAttribute('fill', '#E31E24');
+                wishlistCount++;
+            } else {
+                icon.setAttribute('fill', 'none');
+                wishlistCount = Math.max(0, wishlistCount - 1);
+            }
+            const badge = document.getElementById('wishlistBadge');
+            badge.textContent = wishlistCount;
+            badge.classList.toggle('hidden', wishlistCount === 0);
+        }
+
+        // Cart Drawer Logic
+        const cartDrawer = document.getElementById('cartDrawer');
+        const cartItems = [];
+
+        function openCart() {
+            cartDrawer.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeCart() {
+            cartDrawer.classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+
+        document.getElementById('cartBtn').addEventListener('click', openCart);
+        document.getElementById('closeCart').addEventListener('click', closeCart);
+        document.getElementById('cartOverlay').addEventListener('click', closeCart);
+
+        function addToCart(title, price = '0,000 EGP', priceNum = 0, isIPhone = false) {
+            cartItems.push({ title, price, priceNum, isIPhone });
+            updateCartUI();
+            openCart();
+        }
+
+        function removeFromCart(idx) {
+            cartItems.splice(idx, 1);
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            const count = cartItems.length;
+            document.getElementById('cartBadge').textContent = count;
+            document.getElementById('drawerCartCount').textContent = count;
+
+            const subtotal = cartItems.reduce((sum, item) => sum + (item.priceNum || 0), 0);
+            document.getElementById('cartSubtotal').textContent = `${subtotal.toLocaleString('en-US')} EGP`;
+
+            const emptyState = document.getElementById('emptyCartState');
+            const list = document.getElementById('cartItemsList');
+
+            if (count === 0) {
+                emptyState.classList.remove('hidden');
+                list.classList.add('hidden');
+            } else {
+                emptyState.classList.add('hidden');
+                list.classList.remove('hidden');
+                const thumbImg = featuredIPhone13.images[0];
+                list.innerHTML = cartItems.map((item, idx) => `
+                    <div class="flex items-center gap-3 p-3 border border-gray-200 rounded-xl bg-white">
+                        <div class="w-16 h-16 rounded-lg ${item.isIPhone ? 'bg-gray-50 border border-gray-100 p-1' : 'placeholder-box'} flex items-center justify-center shrink-0 overflow-hidden">
+                            ${item.isIPhone
+                                ? `<img src="${thumbImg.src}" onerror="this.onerror=null;this.src='${thumbImg.fallback.replace(/'/g, '%27')}';" alt="${item.title}" class="w-full h-full object-contain">`
+                                : '<i data-lucide="image" class="w-5 h-5 text-gray-300"></i>'}
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <p class="text-sm font-bold truncate">${item.title}</p>
+                            <p class="text-xs font-extrabold text-gray-600 mt-0.5">${item.price}</p>
+                        </div>
+                        <button onclick="removeFromCart(${idx})" class="p-2 text-gray-400 hover:text-brand-danger transition" aria-label="Remove item">
+                            <i data-lucide="trash-2" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                `).join('');
+                lucide.createIcons();
+            }
+        }
+
+        // Mobile Menu Logic
+        const mobileMenu = document.getElementById('mobileMenu');
+        document.getElementById('mobileMenuBtn').addEventListener('click', () => mobileMenu.classList.remove('hidden'));
+        document.getElementById('closeMobileMenu').addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        document.getElementById('mobileMenuOverlay').addEventListener('click', () => mobileMenu.classList.add('hidden'));
+
+        // Language Toggle (EN <-> AR RTL preview)
+        const langToggle = document.getElementById('langToggle');
+        const langText = document.getElementById('langText');
+        langToggle.addEventListener('click', () => {
+            const isRTL = document.documentElement.dir === 'rtl';
+            const nextRTL = !isRTL;
+            document.documentElement.dir = nextRTL ? 'rtl' : 'ltr';
+            document.documentElement.lang = nextRTL ? 'ar' : 'en';
+            langText.textContent = nextRTL ? 'English' : 'العربية';
+
+            // Update Featured iPhone 13 card text for Arabic / English
+            const card = document.getElementById('featured-iphone-13');
+            if (card) {
+                card.querySelector('[data-i18n-brand]').textContent = nextRTL ? featuredIPhone13.brandAr : featuredIPhone13.brand;
+                card.querySelector('[data-i18n-title]').textContent = nextRTL ? featuredIPhone13.titleAr : featuredIPhone13.title;
+                card.querySelector('[data-i18n-installment]').textContent = nextRTL ? featuredIPhone13.installmentAr : featuredIPhone13.installment;
+                card.querySelector('[data-i18n-add]').textContent = nextRTL ? 'أضف إلى السلة' : 'Add to Cart';
+                const vp = card.querySelector('[data-i18n-view-photos]');
+                if (vp) vp.textContent = nextRTL ? 'عرض الصور' : 'View Photos';
+            }
+            syncQuickViewUI();
+        });
+    </script>
+</body>
+</html>
